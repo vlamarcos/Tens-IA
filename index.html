@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -147,7 +147,7 @@ footer a{color:var(--y)}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#topo"><img src="img/ia.png" alt="">Tens IA?</a>
-  <div class="links"><a href="#vota">Vota</a><a href="#episodios">Episódios</a><a href="#personagens">Personagens</a><a href="#frases">Frases</a><a href="#jogo">Jogo</a><a href="#segue">Segue</a></div>
+  <div class="links"><a href="#vota">Vote</a><a href="#episodios">Episódios</a><a href="#personagens">Personagens</a><a href="#frases">Frases</a><a href="#jogo">Jogo</a><a href="#segue">Segue</a></div>
 </div></nav>
 
 <header class="hero band" id="topo"><div class="wrap">
@@ -156,10 +156,10 @@ footer a{color:var(--y)}
       <h1><span>Tens IA?</span></h1>
     </div>
     <div>
-      <p class="lead">Desenhos animados curtos, um episódio por dia. <b>O Filho</b> acha que sabe tudo de inteligência artificial, <b>o Pai</b> já viu tudo isto antes, e <b>a IA lá de casa</b> responde com muita confiança… nem sempre certa.</p>
+      <p class="lead">Desenho animado curtinho, um episódio por dia. <b>O Filho</b> acha que sabe tudo de inteligência artificial, <b>o Pai</b> já viu tudo isso antes, e <b>a IA lá de casa</b> responde com muita confiança… nem sempre certa.</p>
       <div class="cta">
         <a class="btn dark" href="https://www.youtube.com/@tensia_pt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Ver episódios</a>
-        <a class="btn" href="#vota">Vota no placar</a>
+        <a class="btn" href="#vota">Vote no placar</a>
       </div>
     </div>
   </div>
@@ -170,7 +170,7 @@ footer a{color:var(--y)}
       <div class="score" role="img" id="scoreBox">
         <div class="lab"><span>PAI</span><span class="fl">FILHO</span></div>
         <div class="num"><b id="sP">0</b><i>–</i><b id="sF">0</b></div>
-        <small id="scoreNote">placar acumulado</small>
+        <small id="scoreNote">placar da semana</small>
       </div>
     </div>
     <div class="ch f"><img src="img/filho.png" alt="O Filho, a explicar com as mãos"></div>
@@ -179,13 +179,13 @@ footer a{color:var(--y)}
 
 <section class="vote band" id="vota"><div class="wrap">
   <div>
-    <h2>Esta ronda foi de quem?</h2>
-    <p id="voteQ">Escolhe o vencedor do último episódio. Depois deixa o teu voto nos comentários: é lá que o placar conta.</p>
+    <h2>Essa rodada foi de quem?</h2>
+    <p id="voteQ">Escolha o vencedor do último episódio. Depois deixe seu voto nos comentários: é lá que o placar conta.</p>
   </div>
   <div class="vbox">
     <button class="vbtn p" id="vP" aria-pressed="false"><span>PAI</span><img id="vPimg" src="img/pai.png" alt=""></button>
     <button class="vbtn f" id="vF" aria-pressed="false"><span>FILHO</span><img id="vFimg" src="img/filho.png" alt=""></button>
-    <div class="vres" id="vRes" aria-live="polite">Toca num dos dois para votar.</div>
+    <div class="vres" id="vRes" aria-live="polite">Toque em um dos dois pra votar.</div>
   </div>
 </div></section>
 
@@ -193,7 +193,7 @@ footer a{color:var(--y)}
   <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between">
     <div>
       <h2>Episódios</h2>
-      <p class="sub">Cerca de 20 segundos cada. Os que ainda não saíram estão desfocados para não estragar a surpresa.</p>
+      <p class="sub">Uns 20 segundos cada. Os que ainda não saíram estão borrados pra não estragar a surpresa.</p>
     </div>
     <div class="railnav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Seguinte">›</button></div>
   </div>
@@ -205,16 +205,16 @@ footer a{color:var(--y)}
   <div class="grid3">
     <article class="card p"><div class="pic"><img src="img/pai_festa.png" alt="O Pai a festejar"></div><div class="txt">
       <h3>O Pai</h3><p class="role">52 anos · 25 anos em telecomunicações</p>
-      <p>Viveu a internet de 56k e acompanha a IA a sério. Calmo e irónico: deixa o filho falar e desarma-o com uma frase.</p>
+      <p>Viveu a internet discada de 56k e acompanha a IA de perto. Calmo e irônico: deixa o filho falar e desarma ele com uma frase.</p>
       <ul><li>Sobrancelha levantada por cima dos óculos</li><li>Uma frase "do meu tempo" por episódio</li></ul></div></article>
     <article class="card f"><div class="pic"><img src="img/filho_festa.png" alt="O Filho a festejar"></div><div class="txt">
       <h3>O Filho</h3><p class="role">21 anos · universitário</p>
-      <p>Tem sempre a última ferramenta de IA e está convencido de que o pai não percebe nada disto. Explica tudo com as mãos e sabe perder.</p>
-      <ul><li>Hoodie verde e auscultadores ao pescoço</li><li>Às vezes ganha mesmo</li></ul></div></article>
+      <p>Sempre tem a última ferramenta de IA e tem certeza de que o pai não entende nada disso. Explica tudo com as mãos e sabe perder.</p>
+      <ul><li>Moletom verde e fone no pescoço</li><li>Às vezes ganha mesmo</li></ul></div></article>
     <article class="card ia"><div class="pic"><img src="img/ia_apanhada.png" alt="A mascote ? envergonhada"></div><div class="txt">
       <h3>A IA "?"</h3><p class="role">a IA lá de casa · árbitro do placar</p>
-      <p>Responde a tudo com toda a confiança, toma partido e às vezes inventa. Quando é apanhada, fica envergonhada.</p>
-      <ul><li>Lembra a regra da série: confirma sempre</li><li>Nunca admite logo que errou</li></ul></div></article>
+      <p>Responde tudo com muita confiança, toma partido e às vezes inventa. Quando é pega no flagra, fica com vergonha.</p>
+      <ul><li>Lembra a regra da série: sempre confira</li><li>Nunca admite de primeira que errou</li></ul></div></article>
   </div>
 </div></section>
 
@@ -241,7 +241,7 @@ footer a{color:var(--y)}
 <section class="quiz band" id="jogo"><div class="wrap">
   <div>
     <h2>Verdade ou alucinação?</h2>
-    <p style="margin:12px 0 22px;max-width:34em">A IA às vezes inventa com toda a confiança. Consegues apanhá-la? Seis frases, carrega no que achas.</p>
+    <p style="margin:12px 0 22px;max-width:34em">A IA às vezes inventa com toda a confiança. Você consegue pegar ela no flagra? São seis frases: toque no que você acha.</p>
     <div class="qcard">
       <div class="count" id="qzCount"></div>
       <div class="stmt" id="qzStmt"></div>
@@ -256,8 +256,8 @@ footer a{color:var(--y)}
 </div></section>
 
 <section class="final band" id="segue"><div class="wrap">
-  <h2>Segue para veres quem ganha o placar</h2>
-  <p>Episódio novo todos os dias, com cerca de 20 segundos. O placar só fecha no fim da temporada.</p>
+  <h2>Segue a gente pra ver quem ganha a semana</h2>
+  <p>Episódio novo todo dia, com uns 20 segundos. Cada semana começa no 0 a 0 e quem ganha leva o troféu da semana.</p>
   <div class="cta">
     <a class="btn dark" href="https://www.tiktok.com/@tens.ia">TikTok @tens.ia</a>
     <a class="btn dark" href="https://www.instagram.com/tens.ia.pt/">Instagram @tens.ia.pt</a>
@@ -300,19 +300,19 @@ const FRASES_F = [
   "Confia. A IA nunca erra.",
   "Pai, isso agora faz-se com um prompt.",
   "Isso é tão 2023.",
-  "O teu Teletexto não tinha modo escuro.",
+  "O seu Teletexto não tinha modo escuro.",
   "Pai, a biblioteca não tem botão de pesquisa.",
-  "No teu tempo era à mão. No meu é Ctrl+C.",
+  "No seu tempo era à mão. No meu é Ctrl+C.",
   "Vê o tutorial, Pai. Tem 30 segundos.",
   "A internet de 56k era um castigo, não era tecnologia."
 ];
 const QUIZ = [
-  ["O primeiro GTA saiu em 1997.", 1, "Verdade. O Pai jogava-o antes de o Filho nascer."],
+  ["O primeiro GTA saiu em 1997.", 1, "Verdade. O Pai jogava antes do Filho nascer."],
   ["O GTA 6 já saiu para PC.", 0, "Alucinação. Saiu a 19 de novembro de 2026, só para PlayStation 5 e Xbox Series X|S."],
   ["O pastel de nata foi inventado por um robô em Coimbra.", 0, "Alucinação. Foi o que a IA disse no Ep. 3, com toda a confiança."],
-  ["Uma IA pode inventar um livro ou uma citação que não existem.", 1, "Verdade. Chama-se alucinação: confirma sempre as fontes (Ep. 4)."],
-  ["Há lojas que sobem o preço antes da Black Friday para depois o baixar.", 1, "Verdade. É a famosa metade do dobro: compara com o preço das semanas anteriores."],
-  ["A IA confirma sempre as fontes antes de responder.", 0, "Alucinação. Quem tem de confirmar és tu."]
+  ["Uma IA pode inventar um livro ou uma citação que não existem.", 1, "Verdade. Isso se chama alucinação: sempre confira as fontes (Ep. 4)."],
+  ["Há lojas que sobem o preço antes da Black Friday para depois o baixar.", 1, "Verdade. É a famosa metade do dobro: compare com o preço das semanas anteriores."],
+  ["A IA confirma sempre as fontes antes de responder.", 0, "Alucinação. Quem tem que conferir é você."]
 ];
 const $ = id => document.getElementById(id);
 const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -351,13 +351,13 @@ $("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
 rail.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
 
 // voto
-$("voteQ").textContent = "Quem ganhou o Ep. " + last.n + ": “" + last.t + "”? Escolhe aqui e depois deixa o teu voto nos comentários: é lá que o placar conta.";
+$("voteQ").textContent = "Quem ganhou o Ep. " + last.n + ": “" + last.t + "”? Escolha aqui e depois deixe seu voto nos comentários: é lá que o placar conta.";
 const vKey = "tensia_voto_ep" + last.n;
 const showVote = v => {
   $("vP").setAttribute("aria-pressed", v === "pai"); $("vF").setAttribute("aria-pressed", v === "filho");
   $("vPimg").src = v === "pai" ? "img/pai_festa.png" : v === "filho" ? "img/pai_facepalm.png" : "img/pai.png";
   $("vFimg").src = v === "filho" ? "img/filho_festa.png" : v === "pai" ? "img/filho_choque.png" : "img/filho.png";
-  if (v) $("vRes").innerHTML = "Votaste <b>" + (v === "pai" ? "PAI" : "FILHO") + "</b>. Agora escreve “" + (v === "pai" ? "PAI" : "FILHO") + "” nos comentários do <a href=\"https://www.tiktok.com/@tens.ia\">TikTok</a>, do <a href=\"https://www.instagram.com/tens.ia.pt/\">Instagram</a> ou do <a href=\"" + YT + "\">YouTube</a>.";
+  if (v) $("vRes").innerHTML = "Você votou <b>" + (v === "pai" ? "PAI" : "FILHO") + "</b>. Agora escreva “" + (v === "pai" ? "PAI" : "FILHO") + "” nos comentários do <a href=\"https://www.tiktok.com/@tens.ia\">TikTok</a>, do <a href=\"https://www.instagram.com/tens.ia.pt/\">Instagram</a> ou do <a href=\"" + YT + "\">YouTube</a>.";
 };
 showVote(store.get(vKey));
 $("vP").onclick = () => { store.set(vKey, "pai"); showVote("pai"); };
@@ -369,7 +369,7 @@ const list = () => who === "pai" ? FRASES.map(x => x[0]) : FRASES_F;
 const showQ = () => {
   $("quote").textContent = "\u201C" + list()[qi] + "\u201D";
   $("qSrc").textContent = who === "pai" ? "do Ep. " + FRASES[qi][1] : "o Filho";
-  $("qIntro").textContent = who === "pai" ? "O Pai liga cada \u201Cnovidade\u201D do Filho a algo antigo. Carrega no botão para outra." : "Esta geração também tem as suas. O Filho responde ao \u201Cno meu tempo\u201D com o tempo dele.";
+  $("qIntro").textContent = who === "pai" ? "O Pai liga cada \u201Cnovidade\u201D do Filho a algo antigo. Toque no botão pra ver outra." : "Esta geração também tem as suas. O Filho responde ao \u201Cno meu tempo\u201D com o tempo dele.";
   $("qImg").src = who === "pai" ? "img/pai_facepalm.png" : "img/filho.png";
   $("tP").setAttribute("aria-selected", who === "pai"); $("tF").setAttribute("aria-selected", who === "filho");
 };
@@ -379,7 +379,7 @@ showQ();
 $("qNext").onclick = () => { const n = list().length; qi = (qi + 1 + Math.floor(Math.random() * (n - 1))) % n; showQ(); };
 $("qCopy").onclick = async () => {
   try { await navigator.clipboard.writeText("\u201C" + list()[qi] + "\u201D — " + (who === "pai" ? "o Pai" : "o Filho") + ", Tens IA?"); $("qCopy").textContent = "Copiado"; }
-  catch (e) { $("qCopy").textContent = "Não deu para copiar"; }
+  catch (e) { $("qCopy").textContent = "Não deu pra copiar"; }
   setTimeout(() => $("qCopy").textContent = "Copiar", 1600);
 };
 
@@ -397,10 +397,10 @@ const endQz = () => {
   const best = store.get("tensia_quiz_best") || 0;
   if (pts > best) store.set("tensia_quiz_best", pts);
   $("qzCount").textContent = "Fim do jogo";
-  $("qzStmt").textContent = pts + " em " + QUIZ.length + (pts === QUIZ.length ? ": apanhaste a IA em tudo." : pts >= 4 ? ": tens olho de Pai." : ": a IA enganou-te. Confirma sempre!");
+  $("qzStmt").textContent = pts + " em " + QUIZ.length + (pts === QUIZ.length ? ": você pegou a IA em tudo." : pts >= 4 ? ": você tem olho de Pai." : ": a IA te enganou. Sempre confira!");
   $("qzFb").textContent = "Melhor resultado neste aparelho: " + Math.max(best, pts) + " em " + QUIZ.length + ".";
   $("qzImg").src = pts >= 4 ? "img/ia_apanhada.png" : "img/ia.png";
-  $("qzSay").textContent = pts >= 4 ? "“Ok… desta vez ganhaste.”" : "“Eu avisei que sabia tudo.”";
+  $("qzSay").textContent = pts >= 4 ? "“Ok… dessa vez você ganhou.”" : "“Eu avisei que sabia tudo.”";
   $("qzOpts").innerHTML = '<button class="btn dark" id="qzAgain">Jogar outra vez</button>';
   $("qzAgain").onclick = () => { k = 0; pts = 0; $("qzOpts").innerHTML = '<button class="btn" data-a="1">Verdade</button><button class="btn dark" data-a="0">Alucinação</button>'; showQz(); };
 };
@@ -413,7 +413,7 @@ $("qzOpts").addEventListener("click", e => {
   $("qzFb").innerHTML = '<b class="' + (right ? "ok" : "no") + '">' + (right ? "Certo!" : "Não!") + "</b> ";
   $("qzFb").append(QUIZ[k][2]);
   $("qzImg").src = right ? "img/ia_apanhada.png" : "img/ia_arbitro.png";
-  $("qzSay").textContent = right ? "“Pronto, apanhaste-me.”" : "“Viste? Até tu acreditaste.”";
+  $("qzSay").textContent = right ? "“Pronto, você me pegou.”" : "“Viu? Até você acreditou.”";
   $("qzOpts").querySelectorAll("button").forEach(x => x.hidden = true);
   const nx = document.createElement("button");
   nx.className = "btn dark"; nx.textContent = k + 1 < QUIZ.length ? "Próxima" : "Ver resultado";
