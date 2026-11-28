@@ -264,7 +264,7 @@ footer a{color:var(--y)}
   <p data-pt="Episódio novo todos os dias, com cerca de 20 segundos. Cada semana começa a 0–0 e quem ganha leva o troféu da semana.">Episódio novo todo dia, com uns 20 segundos. Cada semana começa no 0 a 0 e quem ganha leva o troféu da semana.</p>
   <div class="cta">
     <a class="btn dark" href="https://www.tiktok.com/@tens.ia">TikTok @tens.ia</a>
-    <a class="btn dark" href="https://www.instagram.com/tens.ia.pt/">Instagram @tens.ia.pt</a>
+    <a class="btn dark" href="https://www.instagram.com/tens.ia.br.pt/">Instagram @tens.ia.br.pt</a>
     <a class="btn dark" href="https://www.youtube.com/@tensia_pt">YouTube @tensia_pt</a>
   </div>
   <div class="trio"><img src="img/pai_festa.png" alt=""><img class="q" src="img/ia_arbitro.png" alt=""><img src="img/filho_choque.png" alt=""></div>
@@ -272,7 +272,7 @@ footer a{color:var(--y)}
 
 <footer><div class="wrap">
   <span>Tens IA? · série animada original. Personagens e música originais.</span>
-  <span><a href="https://www.tiktok.com/@tens.ia">TikTok</a> · <a href="https://www.instagram.com/tens.ia.pt/">Instagram</a> · <a href="https://www.youtube.com/@tensia_pt">YouTube</a></span>
+  <span><a href="https://www.tiktok.com/@tens.ia">TikTok</a> · <a href="https://www.instagram.com/tens.ia.br.pt/">Instagram</a> · <a href="https://www.youtube.com/@tensia_pt">YouTube</a></span>
 </div></footer>
 
 <script>
@@ -376,7 +376,7 @@ const showVote = v => {
   $("vP").setAttribute("aria-pressed", v === "pai"); $("vF").setAttribute("aria-pressed", v === "filho");
   $("vPimg").src = v === "pai" ? "img/pai_festa.png" : v === "filho" ? "img/pai_facepalm.png" : "img/pai.png";
   $("vFimg").src = v === "filho" ? "img/filho_festa.png" : v === "pai" ? "img/filho_choque.png" : "img/filho.png";
-  if (v) $("vRes").innerHTML = T("Você votou <b>", "Votaste <b>") + (v === "pai" ? "PAI" : "FILHO") + T("</b>. Agora escreva “", "</b>. Agora escreve “") + (v === "pai" ? "PAI" : "FILHO") + "” nos comentários do <a href=\"https://www.tiktok.com/@tens.ia\">TikTok</a>, do <a href=\"https://www.instagram.com/tens.ia.pt/\">Instagram</a> ou do <a href=\"" + YT + "\">YouTube</a>.";
+  if (v) $("vRes").innerHTML = T("Você votou <b>", "Votaste <b>") + (v === "pai" ? "PAI" : "FILHO") + T("</b>. Agora escreva “", "</b>. Agora escreve “") + (v === "pai" ? "PAI" : "FILHO") + "” nos comentários do <a href=\"https://www.tiktok.com/@tens.ia\">TikTok</a>, do <a href=\"https://www.instagram.com/tens.ia.br.pt/\">Instagram</a> ou do <a href=\"" + YT + "\">YouTube</a>.";
 };
 showVote(store.get(vKey));
 $("vP").onclick = () => { store.set(vKey, "pai"); showVote("pai"); };
