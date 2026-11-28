@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tens IA? Pai vs Filho</title>
+<meta name="description" content="Tens IA? Série animada curta: pai e filho discutem inteligência artificial e a IA lá de casa nem sempre acerta. Episódio novo todos os dias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: sitcom de família, enérgico e simpático, como a série
+   IDEA o placar lá de casa: um marcador de transmissão desportiva pendurado na sala
+   PICTURE Pai e Filho de cada lado de um placar gigante, com a mascote "?" de árbitro em cima
+   COLOUR amarelo #FFD60A dominante, tinta #1d1b22, azul do Pai #233a6b, verde do Filho #2e9e5b
+   TYPE Archivo Black (títulos, placar) + Inter (texto)
+   LAYOUT portátil: título por cima, cena larga com o placar ao centro; telemóvel: título, cena, botões */
+:root{color-scheme:light;--y:#FFD60A;--y2:#ffe14d;--ink:#1d1b22;--pai:#233a6b;--fil:#2e9e5b;--paper:#fffdf4;--soft:#fff3b0;--red:#e8251a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:800 16px Inter,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--pai);outline-offset:3px}
+.btn.dark{background:var(--ink);color:var(--y)}
+.btn svg{width:20px;height:20px;flex:none}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:3px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"Archivo Black",sans-serif;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo img{width:40px}
+nav .links{display:flex;gap:4px 18px;margin-left:auto;flex-wrap:wrap;font-weight:600}
+nav .links a{text-decoration:none;padding:6px 0}
+nav .links a:hover{text-decoration:underline;text-decoration-thickness:3px}
+/* hero */
+.hero{background:var(--y);border-bottom:3px solid var(--ink);padding-top:clamp(28px,4vw,52px);padding-bottom:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 62%,#fff5 0 6deg,transparent 6deg 18deg);pointer-events:none}
+.hero .wrap{position:relative}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(56px,9vw,112px)}
+.hero h1 span{display:inline-block;transform:rotate(-4deg)}
+.hero .lead{font-size:18px;max-width:34em}
+.hero .lead b{font-weight:800}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:end;margin-top:clamp(18px,3vw,36px)}
+.stage .ch{align-self:end}
+.stage .ch img{width:100%;max-width:400px;margin:0 auto;transform-origin:50% 100%;animation:bob 3.2s ease-in-out infinite}
+.stage .ch.f img{animation-delay:-1.6s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(1deg)}}
+.board{align-self:center;text-align:center;padding-bottom:clamp(20px,4vw,60px)}
+.board .ref{width:clamp(90px,12vw,150px);margin:0 auto -8px;position:relative;z-index:2}
+.score{background:var(--ink);color:#fff;border-radius:22px;border:4px solid var(--ink);box-shadow:0 8px 0 #0005;padding:14px 10px 18px}
+.score .lab{display:flex;justify-content:space-between;font:800 15px Inter,sans-serif;gap:6px;padding:0 6px}
+.score .lab span{padding:4px 10px;border-radius:999px;background:#fff;color:var(--pai)}
+.score .lab span.fl{color:var(--fil)}
+.score .lab em{font-style:normal;color:var(--y);font-size:13px}
+.score .num{font-family:"Archivo Black",sans-serif;font-size:clamp(64px,10vw,124px);line-height:1;display:flex;justify-content:center;gap:.25em;margin-top:8px}
+.score .num i{font-style:normal;color:var(--y)}
+.score small{display:block;color:#ddd;font-size:14px;margin-top:6px}
+/* vote */
+.vote{background:var(--ink);color:#fff}
+.vote .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.vote h2{color:var(--y)}
+.vote p{color:#e8e8e8;margin-top:12px;max-width:32em}
+.vbox{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vbtn{border:4px solid #fff;border-radius:22px;background:#2a2832;color:#fff;cursor:pointer;padding:12px 10px 0;display:flex;flex-direction:column;align-items:center;gap:6px;font:400 26px "Archivo Black",sans-serif;overflow:hidden;transition:transform .15s,background .15s}
+.vbtn img{width:88%;max-width:240px;margin-top:4px}
+.vbtn:hover{transform:translateY(-3px)}
+.vbtn.p{background:var(--pai)}.vbtn.f{background:var(--fil)}
+.vbtn[aria-pressed=true]{border-color:var(--y);box-shadow:0 0 0 4px var(--y)}
+.vres{grid-column:1/-1;background:var(--y);color:var(--ink);border-radius:16px;padding:14px 18px;font-weight:600;min-height:56px}
+.vres a{font-weight:800}
+/* episodes */
+.eps h2{margin-bottom:8px}
+.sub{font-size:17px;max-width:40em}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 4px 18px;margin-top:6px}
+.ep{flex:0 0 clamp(200px,22vw,250px);scroll-snap-align:start;background:#fff;border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--ink);display:flex;flex-direction:column}
+.ep .th{position:relative;aspect-ratio:9/12;overflow:hidden;background:var(--soft)}
+.ep .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ep .th.locked img{filter:blur(6px) saturate(.7)}
+.ep .tag{position:absolute;left:10px;top:10px;background:var(--y);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font:800 13px Inter,sans-serif}
+.ep .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ep h3{font-size:18px}
+.ep .who{font-weight:800;font-size:14px;margin-top:auto}
+.ep .who.pai{color:var(--pai)}.ep .who.filho{color:var(--fil)}.ep .who.soon{color:#8a6d00}
+.ep a{font-weight:800;font-size:14px}
+.railnav{display:flex;gap:10px;justify-content:flex-end}
+.railnav button{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--y);font:800 20px Inter,sans-serif;cursor:pointer}
+/* cast */
+.cast{background:var(--soft);border-block:3px solid var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:0 20px 22px;display:flex;flex-direction:column;gap:10px}
+.card .pic{height:230px;display:flex;align-items:flex-end;justify-content:center;border-bottom:3px dashed #0002;margin:0 -20px 6px;overflow:hidden}
+.card .pic img{height:100%;width:auto;object-fit:contain}
+.card.ia .pic img{height:72%}
+.card .role{font-weight:800}
+.card.p .role{color:var(--pai)}.card.f .role{color:var(--fil)}.card.ia .role{color:#8a6d00}
+.card ul{margin:0;padding-left:20px}
+/* frases */
+.quote .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:center}
+.bubble{position:relative;background:#fff;border:4px solid var(--ink);border-radius:28px;padding:30px 28px;min-height:170px;display:flex;align-items:center;font:400 clamp(24px,3.2vw,36px)/1.15 "Archivo Black",sans-serif;box-shadow:0 6px 0 var(--ink)}
+.bubble::after{content:"";position:absolute;left:60px;bottom:-26px;width:40px;height:40px;background:#fff;border-right:4px solid var(--ink);border-bottom:4px solid var(--ink);transform:skewX(30deg) rotate(45deg)}
+.qrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.qrow .note{font-size:14px;color:#555}
+.paiq{width:min(260px,60%);margin-top:6px}
+.qtabs{display:flex;width:max-content;margin-top:18px;border:3px solid var(--ink);border-radius:999px;overflow:hidden}
+.qtab{min-height:46px;padding:0 24px;border:0;background:#fff;font:800 16px Inter,sans-serif;cursor:pointer}
+.qtab[aria-selected=true]{background:var(--ink);color:var(--y)}
+/* quiz */
+.quiz{background:var(--pai);color:#fff;border-block:3px solid var(--ink)}
+.quiz .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.quiz h2{color:var(--y)}
+.qcard{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:24px;padding:24px;box-shadow:0 6px 0 #0006}
+.qcard .count{font-weight:800;color:#666;font-size:14px}
+.qcard .stmt{font:400 clamp(22px,2.6vw,30px)/1.15 "Archivo Black",sans-serif;margin:10px 0 18px;min-height:2.3em}
+.qcard .opts{display:flex;gap:12px;flex-wrap:wrap}
+.qcard .fb{margin-top:14px;min-height:48px;font-weight:600}
+.qcard .fb b{font-weight:800}
+.ok{color:var(--fil)}.no{color:var(--red)}
+.mascot{text-align:center}
+.mascot img{width:min(280px,70%);margin:0 auto;transition:transform .2s}
+.mascot p{margin-top:10px;font-weight:600}
+/* final */
+.final{background:var(--y);border-top:3px solid var(--ink);text-align:center}
+.final h2{font-size:clamp(34px,5.6vw,64px)}
+.final p{font-size:18px;margin:14px auto 0;max-width:34em}
+.final .cta{justify-content:center}
+.final .trio{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-top:28px}
+.final .trio img{width:min(200px,30vw)}
+.final .trio img.q{width:min(120px,18vw);margin-bottom:40px}
+footer{background:var(--ink);color:#ddd;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;padding:22px max(5vw,16px)}
+footer a{color:var(--y)}
+@media(max-width:900px){.hero-top,.vote .wrap,.quote .wrap,.quiz .wrap{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.card{flex-direction:row;flex-wrap:wrap;padding:16px}.card .pic{height:160px;flex:0 0 140px;border:0;margin:0}.card .txt{flex:1 1 220px}}
+@media(max-width:600px){nav .links{display:none}.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}.score .lab{font-size:12px}.score .lab span{padding:3px 6px}.score small{font-size:12px}.hero .lead{font-size:16px}.vbtn{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#topo"><img src="img/ia.png" alt="">Tens IA?</a>
+  <div class="links"><a href="#vota">Vota</a><a href="#episodios">Episódios</a><a href="#personagens">Personagens</a><a href="#frases">Frases</a><a href="#jogo">Jogo</a><a href="#segue">Segue</a></div>
+</div></nav>
+
+<header class="hero band" id="topo"><div class="wrap">
+  <div class="hero-top">
+    <div>
+      <h1><span>Tens IA?</span></h1>
+    </div>
+    <div>
+      <p class="lead">Desenhos animados curtos, um episódio por dia. <b>O Filho</b> acha que sabe tudo de inteligência artificial, <b>o Pai</b> já viu tudo isto antes, e <b>a IA lá de casa</b> responde com muita confiança… nem sempre certa.</p>
+      <div class="cta">
+        <a class="btn dark" href="https://www.youtube.com/@tensia_pt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Ver episódios</a>
+        <a class="btn" href="#vota">Vota no placar</a>
+      </div>
+    </div>
+  </div>
+  <div class="stage" aria-label="O Pai e o Filho de cada lado do placar">
+    <div class="ch p"><img src="img/pai.png" alt="O Pai, de braços cruzados e sobrancelha levantada"></div>
+    <div class="board">
+      <img class="ref" src="img/ia_arbitro.png" alt="A mascote ? de árbitro">
+      <div class="score" role="img" id="scoreBox">
+        <div class="lab"><span>PAI</span><span class="fl">FILHO</span></div>
+        <div class="num"><b id="sP">0</b><i>–</i><b id="sF">0</b></div>
+        <small id="scoreNote">placar acumulado</small>
+      </div>
+    </div>
+    <div class="ch f"><img src="img/filho.png" alt="O Filho, a explicar com as mãos"></div>
+  </div>
+</div></header>
+
+<section class="vote band" id="vota"><div class="wrap">
+  <div>
+    <h2>Esta ronda foi de quem?</h2>
+    <p id="voteQ">Escolhe o vencedor do último episódio. Depois deixa o teu voto nos comentários: é lá que o placar conta.</p>
+  </div>
+  <div class="vbox">
+    <button class="vbtn p" id="vP" aria-pressed="false"><span>PAI</span><img id="vPimg" src="img/pai.png" alt=""></button>
+    <button class="vbtn f" id="vF" aria-pressed="false"><span>FILHO</span><img id="vFimg" src="img/filho.png" alt=""></button>
+    <div class="vres" id="vRes" aria-live="polite">Toca num dos dois para votar.</div>
+  </div>
+</div></section>
+
+<section class="eps band" id="episodios"><div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between">
+    <div>
+      <h2>Episódios</h2>
+      <p class="sub">Cerca de 20 segundos cada. Os que ainda não saíram estão desfocados para não estragar a surpresa.</p>
+    </div>
+    <div class="railnav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Seguinte">›</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Lista de episódios"></div>
+</div></section>
+
+<section class="cast band" id="personagens"><div class="wrap">
+  <h2>Quem é quem lá em casa</h2>
+  <div class="grid3">
+    <article class="card p"><div class="pic"><img src="img/pai_festa.png" alt="O Pai a festejar"></div><div class="txt">
+      <h3>O Pai</h3><p class="role">52 anos · 25 anos em telecomunicações</p>
+      <p>Viveu a internet de 56k e acompanha a IA a sério. Calmo e irónico: deixa o filho falar e desarma-o com uma frase.</p>
+      <ul><li>Sobrancelha levantada por cima dos óculos</li><li>Uma frase "do meu tempo" por episódio</li></ul></div></article>
+    <article class="card f"><div class="pic"><img src="img/filho_festa.png" alt="O Filho a festejar"></div><div class="txt">
+      <h3>O Filho</h3><p class="role">21 anos · universitário</p>
+      <p>Tem sempre a última ferramenta de IA e está convencido de que o pai não percebe nada disto. Explica tudo com as mãos e sabe perder.</p>
+      <ul><li>Hoodie verde e auscultadores ao pescoço</li><li>Às vezes ganha mesmo</li></ul></div></article>
+    <article class="card ia"><div class="pic"><img src="img/ia_apanhada.png" alt="A mascote ? envergonhada"></div><div class="txt">
+      <h3>A IA "?"</h3><p class="role">a IA lá de casa · árbitro do placar</p>
+      <p>Responde a tudo com toda a confiança, toma partido e às vezes inventa. Quando é apanhada, fica envergonhada.</p>
+      <ul><li>Lembra a regra da série: confirma sempre</li><li>Nunca admite logo que errou</li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="quote band" id="frases"><div class="wrap">
+  <div>
+    <h2>Frases lá de casa</h2>
+    <p class="sub" style="margin-top:12px" id="qIntro"></p>
+    <div class="qtabs" role="tablist">
+      <button class="qtab" id="tP" role="tab" aria-selected="true">Pai</button>
+      <button class="qtab" id="tF" role="tab" aria-selected="false">Filho</button>
+    </div>
+    <img class="paiq" id="qImg" src="img/pai_facepalm.png" alt="">
+  </div>
+  <div>
+    <div class="bubble" id="quote" aria-live="polite"></div>
+    <div class="qrow">
+      <button class="btn dark" id="qNext">Outra frase</button>
+      <button class="btn" id="qCopy">Copiar</button>
+      <span class="note" id="qSrc"></span>
+    </div>
+  </div>
+</div></section>
+
+<section class="quiz band" id="jogo"><div class="wrap">
+  <div>
+    <h2>Verdade ou alucinação?</h2>
+    <p style="margin:12px 0 22px;max-width:34em">A IA às vezes inventa com toda a confiança. Consegues apanhá-la? Seis frases, carrega no que achas.</p>
+    <div class="qcard">
+      <div class="count" id="qzCount"></div>
+      <div class="stmt" id="qzStmt"></div>
+      <div class="opts" id="qzOpts">
+        <button class="btn" data-a="1">Verdade</button>
+        <button class="btn dark" data-a="0">Alucinação</button>
+      </div>
+      <div class="fb" id="qzFb" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="mascot"><img id="qzImg" src="img/ia.png" alt="A mascote ?"><p id="qzSay">"Esta é fácil. Confia em mim."</p></div>
+</div></section>
+
+<section class="final band" id="segue"><div class="wrap">
+  <h2>Segue para veres quem ganha o placar</h2>
+  <p>Episódio novo todos os dias, com cerca de 20 segundos. O placar só fecha no fim da temporada.</p>
+  <div class="cta">
+    <a class="btn dark" href="https://www.tiktok.com/@tens.ia">TikTok @tens.ia</a>
+    <a class="btn dark" href="https://www.instagram.com/tens.ia.pt/">Instagram @tens.ia.pt</a>
+    <a class="btn dark" href="https://www.youtube.com/@tensia_pt">YouTube @tensia_pt</a>
+  </div>
+  <div class="trio"><img src="img/pai_festa.png" alt=""><img class="q" src="img/ia_arbitro.png" alt=""><img src="img/filho_choque.png" alt=""></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Tens IA? · série animada original. Personagens e música originais.</span>
+  <span><a href="https://www.tiktok.com/@tens.ia">TikTok</a> · <a href="https://www.instagram.com/tens.ia.pt/">Instagram</a> · <a href="https://www.youtube.com/@tensia_pt">YouTube</a></span>
+</div></footer>
+
+<script>
+{
+const YT = "https://www.youtube.com/@tensia_pt";
+// pub = data de publicação (hora de Lisboa); os episódios futuros ficam desfocados e sem vencedor
+const EPS = [
+  {n:1, wk:1, t:"A IA explicou o 5G ao pai errado", w:"pai", pub:"2026-11-24T20:00Z", img:"ep1"},
+  {n:2, wk:1, t:"O pai quase caiu numa loja falsa na Black Friday", w:"filho", pub:"2026-11-25T12:00Z", img:"ep2"},
+  {n:3, wk:1, t:"O meu filho acha que a IA sabe tudo", w:"ninguem", pub:"2026-11-26T19:00Z", img:"ep3"},
+  {n:4, wk:1, t:"A IA fez o trabalho da faculdade do meu filho", w:"pai", pub:"2026-11-26T21:00Z", img:"ep4"},
+  {n:5, wk:1, t:"Black Friday: tudo pela metade do dobro", w:"pai", pub:"2026-11-27T15:00Z", img:"ep5"},
+  {n:6, wk:1, t:"Meu filho tá namorando a Lucia do GTA", w:"pai", pub:"2026-11-28T15:00Z", img:"ep6"},
+  {n:7, wk:1, t:"Meu pai paga IA pra fazer o que é grátis", w:"filho", pub:"2026-11-28T21:00Z", img:"ep7"},
+  {n:8, wk:2, t:"A IA achou o GTA 6 pro PC de graça", w:"pai", pub:"2026-11-29T15:00Z", img:"ep8"},
+  {n:9, wk:2, t:"Cyber Monday é golpe?", w:"filho", pub:"2026-11-30T09:00Z", img:"ep9"}
+];
+const FRASES = [
+  ["É o Teletexto, mas com mais confiança.", 1],
+  ["Era o vendedor da feira, mas com site.", 2],
+  ["É conversa de café, mas com internet.", 3],
+  ["No meu tempo, a fonte era a biblioteca.", 4],
+  ["É tudo pela metade do dobro.", 5],
+  ["No meu tempo, isso se chamava Tamagotchi.", 6],
+  ["É a TV a cabo: 200 canais e só vejo três.", 7],
+  ["No meu tempo, o vírus vinha no CD do camelô.", 8]
+];
+const FRASES_F = [
+  "Confia. A IA nunca erra.",
+  "Pai, isso agora faz-se com um prompt.",
+  "Isso é tão 2023.",
+  "O teu Teletexto não tinha modo escuro.",
+  "Pai, a biblioteca não tem botão de pesquisa.",
+  "No teu tempo era à mão. No meu é Ctrl+C.",
+  "Vê o tutorial, Pai. Tem 30 segundos.",
+  "A internet de 56k era um castigo, não era tecnologia."
+];
+const QUIZ = [
+  ["O primeiro GTA saiu em 1997.", 1, "Verdade. O Pai jogava-o antes de o Filho nascer."],
+  ["O GTA 6 já saiu para PC.", 0, "Alucinação. Saiu a 19 de novembro de 2026, só para PlayStation 5 e Xbox Series X|S."],
+  ["O pastel de nata foi inventado por um robô em Coimbra.", 0, "Alucinação. Foi o que a IA disse no Ep. 3, com toda a confiança."],
+  ["Uma IA pode inventar um livro ou uma citação que não existem.", 1, "Verdade. Chama-se alucinação: confirma sempre as fontes (Ep. 4)."],
+  ["Há lojas que sobem o preço antes da Black Friday para depois o baixar.", 1, "Verdade. É a famosa metade do dobro: compara com o preço das semanas anteriores."],
+  ["A IA confirma sempre as fontes antes de responder.", 0, "Alucinação. Quem tem de confirmar és tu."]
+];
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const now = new Date();
+const out = EPS.filter(e => new Date(e.pub) <= now);
+const last = out[out.length - 1] || EPS[0];
+
+// placar: cada semana começa a 0–0; conta-se também quantas semanas cada um ganhou
+const wk = last.wk;
+let p = 0, f = 0;
+out.filter(e => e.wk === wk).forEach(e => { if (e.w === "pai") p++; else if (e.w === "filho") f++; });
+let wp = 0, wf = 0;
+for (let k = 1; k < wk; k++) {
+  let a = 0, b = 0;
+  EPS.filter(e => e.wk === k).forEach(e => { if (e.w === "pai") a++; else if (e.w === "filho") b++; });
+  if (a > b) wp++; else if (b > a) wf++;
+}
+$("sP").textContent = p; $("sF").textContent = f;
+$("scoreNote").textContent = "semana " + wk + " · " + (p === f ? "tudo empatado" : (p > f ? "o Pai vai à frente" : "o Filho vai à frente")) + " · semanas ganhas: Pai " + wp + ", Filho " + wf;
+$("scoreBox").setAttribute("aria-label", "Placar da semana " + wk + ": Pai " + p + ", Filho " + f + ". Semanas ganhas: Pai " + wp + ", Filho " + wf);
+
+// episódios
+const label = {pai:["Ganhou o Pai","pai"], filho:["Ganhou o Filho","filho"], ninguem:["Ninguém ganhou","soon"], continua:["Continua na Parte 2","soon"]};
+const dias = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+$("rail").innerHTML = EPS.slice().reverse().map(e => {
+  const d = new Date(e.pub), isOut = d <= now;
+  const isNew = isOut && e === last;
+  const tag = isNew ? "NOVO · EP. " + e.n : "EP. " + e.n;
+  const who = isOut ? label[e.w] : ["Sai " + (d.toDateString() === now.toDateString() ? "hoje às " + d.getHours() + "h" : dias[d.getDay()]), "soon"];
+  return `<article class="ep"><div class="th${isOut ? "" : " locked"}"><img src="img/${e.img}.jpg" alt="" loading="lazy"><span class="tag">${tag}</span></div>
+  <div class="body"><h3>${e.t}</h3><span class="who ${who[1]}">${who[0]}</span>${isOut ? `<a href="${YT}">Ver no YouTube →</a>` : ""}</div></article>`;
+}).join("");
+const rail = $("rail");
+const step = dir => rail.scrollBy({left: dir * (rail.querySelector(".ep").offsetWidth + 18), behavior: "smooth"});
+$("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
+rail.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+// voto
+$("voteQ").textContent = "Quem ganhou o Ep. " + last.n + ": “" + last.t + "”? Escolhe aqui e depois deixa o teu voto nos comentários: é lá que o placar conta.";
+const vKey = "tensia_voto_ep" + last.n;
+const showVote = v => {
+  $("vP").setAttribute("aria-pressed", v === "pai"); $("vF").setAttribute("aria-pressed", v === "filho");
+  $("vPimg").src = v === "pai" ? "img/pai_festa.png" : v === "filho" ? "img/pai_facepalm.png" : "img/pai.png";
+  $("vFimg").src = v === "filho" ? "img/filho_festa.png" : v === "pai" ? "img/filho_choque.png" : "img/filho.png";
+  if (v) $("vRes").innerHTML = "Votaste <b>" + (v === "pai" ? "PAI" : "FILHO") + "</b>. Agora escreve “" + (v === "pai" ? "PAI" : "FILHO") + "” nos comentários do <a href=\"https://www.tiktok.com/@tens.ia\">TikTok</a>, do <a href=\"https://www.instagram.com/tens.ia.pt/\">Instagram</a> ou do <a href=\"" + YT + "\">YouTube</a>.";
+};
+showVote(store.get(vKey));
+$("vP").onclick = () => { store.set(vKey, "pai"); showVote("pai"); };
+$("vF").onclick = () => { store.set(vKey, "filho"); showVote("filho"); };
+
+// frases
+let who = "pai", qi = Math.floor(Math.random() * FRASES.length);
+const list = () => who === "pai" ? FRASES.map(x => x[0]) : FRASES_F;
+const showQ = () => {
+  $("quote").textContent = "\u201C" + list()[qi] + "\u201D";
+  $("qSrc").textContent = who === "pai" ? "do Ep. " + FRASES[qi][1] : "o Filho";
+  $("qIntro").textContent = who === "pai" ? "O Pai liga cada \u201Cnovidade\u201D do Filho a algo antigo. Carrega no botão para outra." : "Esta geração também tem as suas. O Filho responde ao \u201Cno meu tempo\u201D com o tempo dele.";
+  $("qImg").src = who === "pai" ? "img/pai_facepalm.png" : "img/filho.png";
+  $("tP").setAttribute("aria-selected", who === "pai"); $("tF").setAttribute("aria-selected", who === "filho");
+};
+const pick = w => { who = w; qi = Math.floor(Math.random() * list().length); showQ(); };
+$("tP").onclick = () => pick("pai"); $("tF").onclick = () => pick("filho");
+showQ();
+$("qNext").onclick = () => { const n = list().length; qi = (qi + 1 + Math.floor(Math.random() * (n - 1))) % n; showQ(); };
+$("qCopy").onclick = async () => {
+  try { await navigator.clipboard.writeText("\u201C" + list()[qi] + "\u201D — " + (who === "pai" ? "o Pai" : "o Filho") + ", Tens IA?"); $("qCopy").textContent = "Copiado"; }
+  catch (e) { $("qCopy").textContent = "Não deu para copiar"; }
+  setTimeout(() => $("qCopy").textContent = "Copiar", 1600);
+};
+
+// jogo
+let k = 0, pts = 0, locked = false;
+const showQz = () => {
+  locked = false;
+  $("qzCount").textContent = "Frase " + (k + 1) + " de " + QUIZ.length + " · " + pts + " certas";
+  $("qzStmt").textContent = QUIZ[k][0];
+  $("qzFb").textContent = "";
+  $("qzImg").src = "img/ia.png"; $("qzSay").textContent = "“Esta é fácil. Confia em mim.”";
+  $("qzOpts").querySelectorAll("button").forEach(b => b.hidden = false);
+};
+const endQz = () => {
+  const best = store.get("tensia_quiz_best") || 0;
+  if (pts > best) store.set("tensia_quiz_best", pts);
+  $("qzCount").textContent = "Fim do jogo";
+  $("qzStmt").textContent = pts + " em " + QUIZ.length + (pts === QUIZ.length ? ": apanhaste a IA em tudo." : pts >= 4 ? ": tens olho de Pai." : ": a IA enganou-te. Confirma sempre!");
+  $("qzFb").textContent = "Melhor resultado neste aparelho: " + Math.max(best, pts) + " em " + QUIZ.length + ".";
+  $("qzImg").src = pts >= 4 ? "img/ia_apanhada.png" : "img/ia.png";
+  $("qzSay").textContent = pts >= 4 ? "“Ok… desta vez ganhaste.”" : "“Eu avisei que sabia tudo.”";
+  $("qzOpts").innerHTML = '<button class="btn dark" id="qzAgain">Jogar outra vez</button>';
+  $("qzAgain").onclick = () => { k = 0; pts = 0; $("qzOpts").innerHTML = '<button class="btn" data-a="1">Verdade</button><button class="btn dark" data-a="0">Alucinação</button>'; showQz(); };
+};
+$("qzOpts").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]");
+  if (!b || locked) return;
+  locked = true;
+  const right = Number(b.dataset.a) === QUIZ[k][1];
+  if (right) pts++;
+  $("qzFb").innerHTML = '<b class="' + (right ? "ok" : "no") + '">' + (right ? "Certo!" : "Não!") + "</b> ";
+  $("qzFb").append(QUIZ[k][2]);
+  $("qzImg").src = right ? "img/ia_apanhada.png" : "img/ia_arbitro.png";
+  $("qzSay").textContent = right ? "“Pronto, apanhaste-me.”" : "“Viste? Até tu acreditaste.”";
+  $("qzOpts").querySelectorAll("button").forEach(x => x.hidden = true);
+  const nx = document.createElement("button");
+  nx.className = "btn dark"; nx.textContent = k + 1 < QUIZ.length ? "Próxima" : "Ver resultado";
+  nx.onclick = () => { nx.remove(); k++; k < QUIZ.length ? showQz() : endQz(); };
+  $("qzOpts").append(nx);
+});
+showQz();
+}
+</script>
+</body>
+</html>
