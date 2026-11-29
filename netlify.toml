@@ -1,0 +1,3 @@
+# Ramo só com os vídeos (servidos pelo jsDelivr). Nunca fazer deploy no Netlify a partir daqui.
+[build]
+  ignore = "exit 0"
