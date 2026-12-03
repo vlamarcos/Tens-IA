@@ -318,7 +318,12 @@ const FRASES = [
   ["No meu tempo, isso se chamava Tamagotchi.", 6],
   ["É a TV a cabo: 200 canais e só vejo três.", 7],
   ["No meu tempo, isso se chamava Loteca.", 8],
-  ["No meu tempo, o vírus vinha no CD do camelô.", 10]
+  ["No meu tempo, alerta de preço era o encarte do mercado.", 9],
+  ["No meu tempo, o vírus vinha no CD do camelô.", 10],
+  ["No meu tempo, isso se chamava radinho de pilha.", 11],
+  ["No meu tempo, isso se chamava Guia Quatro Rodas.", 12],
+  ["No meu tempo, isso se chamava televisão sem antena.", 13],
+  ["No meu tempo, o tradutor de gato era o pote vazio.", 14]
 ];
 const FRASES_F = [
   "Confia. A IA nunca erra.",
@@ -391,12 +396,13 @@ showVote(store.get(vKey));
 $("vP").onclick = () => { store.set(vKey, "pai"); showVote("pai"); };
 $("vF").onclick = () => { store.set(vKey, "filho"); showVote("filho"); };
 
-// frases
-let who = "pai", qi = Math.floor(Math.random() * FRASES.length);
-const list = () => who === "pai" ? FRASES.map(x => x[0]) : FRASES_F;
+// frases (as do Pai só aparecem depois de o episódio sair)
+const FR = FRASES.filter(x => { const e = EPS.find(e => e.n === x[1]); return !e || new Date(e.pub) <= now; });
+let who = "pai", qi = Math.floor(Math.random() * FR.length);
+const list = () => who === "pai" ? FR.map(x => x[0]) : FRASES_F;
 const showQ = () => {
   $("quote").textContent = "\u201C" + list()[qi] + "\u201D";
-  $("qSrc").textContent = who === "pai" ? "do Ep. " + FRASES[qi][1] : "o Filho";
+  $("qSrc").textContent = who === "pai" ? "do Ep. " + FR[qi][1] : "o Filho";
   $("qIntro").textContent = who === "pai" ? "O Pai liga cada \u201Cnovidade\u201D do Filho a algo antigo. " + T("Toque no botão pra ver outra.", "Carrega no botão para outra.") : "Esta geração também tem as suas. O Filho responde ao \u201Cno meu tempo\u201D com o tempo dele.";
   $("qImg").src = who === "pai" ? "img/pai_facepalm.png" : "img/filho.png";
   $("tP").setAttribute("aria-selected", who === "pai"); $("tF").setAttribute("aria-selected", who === "filho");
