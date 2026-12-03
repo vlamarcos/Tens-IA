@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /v/
+
+Sitemap: https://tensia-serie.netlify.app/sitemap.xml
