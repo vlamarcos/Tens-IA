@@ -1,4 +1,5 @@
-# Só fazer deploy quando o próprio site muda (cada deploy gasta 15 créditos).
-# Os vídeos vivem no ramo `media` e são servidos pelo jsDelivr; o Netlify ignora esse ramo (tem ignore = "exit 0").
+# O site saiu do Netlify a 4/12/2026 (créditos do plano grátis esgotados: cada deploy de produção gasta 15).
+# Agora está no GitHub Pages (ramo gh-pages): https://vlamarcos.github.io/Tens-IA/
+# "exit 0" cancela qualquer build no Netlify, para não gastar mais créditos.
 [build]
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- index.html img robots.txt sitemap.xml google*.html BingSiteAuth.xml"
+  ignore = "exit 0"
