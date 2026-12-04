@@ -307,6 +307,7 @@ const EPS = [
   {n:10, wk:2, t:"A IA achou o GTA 6 pro PC de graça", w:"pai", pub:"2026-12-01T15:00Z", img:"ep10"},
   {n:11, wk:2, t:"A IA narrou 10 jogos ao mesmo tempo", w:"filho", pub:"2026-12-02T21:00Z", img:"ep11"},
   {n:12, wk:2, t:"A IA inventou a estrada", w:"pai", pub:"2026-12-03T15:00Z", img:"ep12"},
+  {n:"E1", esp:true, t:"A IA inventou minha Retrospectiva", w:"filho", pub:"2026-12-04T15:00Z", img:"esp1"},
   {n:13, wk:2, t:"A IA desaprendeu a pensar", w:"filho", pub:"2026-12-04T21:00Z", img:"ep13"},
   {n:14, wk:2, t:"Seu gato quer te demitir", w:"filho", pub:"2026-12-05T21:00Z", img:"ep14"}
 ];
@@ -324,7 +325,8 @@ const FRASES = [
   ["No meu tempo, isso se chamava radinho de pilha.", 11],
   ["No meu tempo, isso se chamava Guia Quatro Rodas.", 12],
   ["No meu tempo, isso se chamava televisão sem antena.", 13],
-  ["No meu tempo, o tradutor de gato era o pote vazio.", 14]
+  ["No meu tempo, o tradutor de gato era o pote vazio.", 14],
+  ["No meu tempo, isso se chamava fita K7.", "E1"]
 ];
 const FRASES_F = [
   "Confia. A IA nunca erra.",
@@ -349,7 +351,9 @@ const QUIZ = [
 const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const now = new Date();
 const out = EPS.filter(e => new Date(e.pub) <= now);
-const last = out[out.length - 1] || EPS[0];
+const newest = out[out.length - 1] || EPS[0];                       // inclui especiais (etiqueta NOVO)
+const outR = out.filter(e => !e.esp);                               // especiais (esp:true, sem wk) ficam fora do placar
+const last = outR[outR.length - 1] || EPS[0];
 
 // placar: cada semana começa a 0–0; conta-se também quantas semanas cada um ganhou
 const wk = last.wk;
@@ -373,8 +377,9 @@ const label = {pai:["Ganhou o Pai","pai"], filho:["Ganhou o Filho","filho"], nin
 const dias = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 $("rail").innerHTML = EPS.slice().reverse().map(e => {
   const d = new Date(e.pub), isOut = d <= now;
-  const isNew = isOut && e === last;
-  const tag = isNew ? "NOVO · EP. " + e.n : "EP. " + e.n;
+  const isNew = isOut && e === newest;
+  const base = e.esp ? "ESPECIAL" : "EP. " + e.n;
+  const tag = isNew ? "NOVO · " + base : base;
   const who = isOut ? label[e.w] : ["Sai " + (d.toDateString() === now.toDateString() ? "hoje às " + d.getHours() + "h" : dias[d.getDay()]), "soon"];
   return `<article class="ep"><div class="th${isOut ? "" : " locked"}"><img src="img/${e.img}.jpg" alt="" loading="lazy"><span class="tag">${tag}</span></div>
   <div class="body"><h3>${e.t}</h3><span class="who ${who[1]}">${who[0]}</span>${isOut ? `<a href="${YT}">Ver no YouTube →</a>` : ""}</div></article>`;
@@ -403,7 +408,7 @@ let who = "pai", qi = Math.floor(Math.random() * FR.length);
 const list = () => who === "pai" ? FR.map(x => x[0]) : FRASES_F;
 const showQ = () => {
   $("quote").textContent = "\u201C" + list()[qi] + "\u201D";
-  $("qSrc").textContent = who === "pai" ? "do Ep. " + FR[qi][1] : "o Filho";
+  $("qSrc").textContent = who === "pai" ? (typeof FR[qi][1] === "number" ? "do Ep. " + FR[qi][1] : "do Especial") : "o Filho";
   $("qIntro").textContent = who === "pai" ? "O Pai liga cada \u201Cnovidade\u201D do Filho a algo antigo. " + T("Toque no botão pra ver outra.", "Carrega no botão para outra.") : "Esta geração também tem as suas. O Filho responde ao \u201Cno meu tempo\u201D com o tempo dele.";
   $("qImg").src = who === "pai" ? "img/pai_facepalm.png" : "img/filho.png";
   $("tP").setAttribute("aria-selected", who === "pai"); $("tF").setAttribute("aria-selected", who === "filho");
